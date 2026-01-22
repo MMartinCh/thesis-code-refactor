@@ -1,0 +1,42 @@
+{
+  "block": {
+    "blocks_per_run": 2,
+    "trials_per_block": 30,
+    "break_duration": 12,
+
+    "congruent_percentage": 0.4,
+    "incongruent_real_percentage": 0.2,
+    "incongruent_fake_percentage": 0.2,
+    "neutral_percentage": 0.2,
+    "target_percentage": 0.1
+  },
+
+  "trial": {
+    "pre_stim_frange": [0.2, 0.5],
+    "stim_duration": 0.25,
+    "isi_irange": [4, 5],
+    "iti_irange": [2, 4],
+    "response_time": 1,
+    
+    "fixation": {
+      "text": "+",
+      "color": "red",
+      "height": 1.5,
+      "rotation": 45
+    }
+
+  },
+
+  "window": {
+    "size": [800, 600],
+    "units": "deg",
+    "color": "grey",
+
+    "monitor": {
+      "monitor_name": "mon",
+      "monitor_size": [1920, 1080],
+      "monitor_width": 42,
+      "monitor_distance": 57
+    }
+  }
+}

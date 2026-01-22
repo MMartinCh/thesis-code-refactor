@@ -14,9 +14,7 @@ Thumbs.db
 .idea/
 
 # Data & outputs
-data/
 logs/
-results/
 
 # PsychoPy (if applicable)
 *.psydat

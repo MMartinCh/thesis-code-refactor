@@ -1,19 +1,17 @@
 from .utils.input_handler import *
-from psychopy import core, event, parallel
+from psychopy import core, parallel
 
 class TriggerManager:
     def __init__(
         self,
-        testing: bool = True,
-        trigger_pin: int = 10,
-        n_reads: int = 10,
-        sleep_after_read: float = 0.002,
+        config: dict,
+        testing: bool = True, 
         ):
 
         self.testing = testing
-        self.trigger_pin = trigger_pin
-        self.n_reads = n_reads
-        self.sleep_after_read = sleep_after_read
+        self.trigger_pin = config["trigger_pin"]
+        self.n_reads = config["n_reads"]
+        self.sleep_after_read = config["sleep_after_read"]
 
         self.triggers_received = 0
         self.first_trigger_received = False
@@ -23,12 +21,10 @@ class TriggerManager:
 
     def receive_trigger(self):
         if self.testing:
-            core.wait(1)
-            return
-            # while True:
-            #     if handle_input(event.getKeys()) == Input.TRIGGER:
-            #         print(f"Trigger received by button press.")
-            #         return
+            while True:
+                if handle_input(event.getKeys()) == Input.TRIGGER:
+                    print("Trigger received via input...")
+                    return
         
         triggered = False
         self._last_state = 0 
@@ -70,10 +66,4 @@ class TriggerManager:
     def timestamp(self):
         if self.exp_clock:
             return self.exp_clock.getTime()
-        
-# Test
-if __name__ == "__main__":
-    trigger_manager = TriggerManager()
-
-    for _ in range(3):
-        trigger_manager.wait_for_triggers(3)
+    

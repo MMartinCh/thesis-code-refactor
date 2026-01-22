@@ -103,7 +103,6 @@ class Trial:
             return current_state, current_state_start
 
     def inter_trial_interval(self):
-        for int in self.iti_irange: print(int)
         iti = random.randint(*self.iti_irange)
         self.win.flip()
         self.tm.wait_for_triggers(iti)

@@ -24,7 +24,12 @@
       "height": 1.5,
       "rotation": 45
     }
+  },
 
+  "trigger": {
+    "trigger_pin": 10,
+    "n_reads": 10,
+    "sleep_after_read": 0.002
   },
 
   "window": {

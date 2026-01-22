@@ -6,6 +6,7 @@ class LogManager:
     def __init__(self, path: Path, participant_id: str = "TEST", run_number: int = 1):
         self.trial_logs = []
         self.output_dir = path
+        self.output_dir.mkdir(parents=True, exist_ok=True)
         self.participant_id = participant_id
         self.run_number = run_number
         self.out_path = self.output_dir / f"{participant_id}{str(run_number)}.csv"
@@ -19,7 +20,7 @@ class LogManager:
             return filepath
         
         else:
-            suffix = int(self.run_number) + 1 
+            suffix = 1 
 
             while True:
                 alt_name = f"{self.participant_id}{str(suffix)}.csv"

@@ -2,6 +2,10 @@ from dataclasses import dataclass, asdict
 
 @dataclass
 class TrialData:
+    participant_id: str
+    run_number: int
+    
+    block_number: int
     trial_number: int
     
     condition: str

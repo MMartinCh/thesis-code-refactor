@@ -5,4 +5,4 @@ class Condition(Enum):
     INCONGRUENT_REAL = "Incongruent_Real"
     INCONGRUENT_FAKE = "Incongruent_Fake"
     NEUTRAL = "Neutral"
-    TARGET = "Target"
+    TARGET = True

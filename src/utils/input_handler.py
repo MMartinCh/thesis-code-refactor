@@ -6,8 +6,9 @@ class Input(Enum):
     TRIGGER = "trigger"
     QUIT = "quit"
 
-def handle_input(keys: list[str]) -> str:
-    if "1" in keys:
+def handle_input(keys: list[str]) -> Input:
+    if {"1", "2", "3", "4", "space"} & set(keys):
+        print("Response detected")
         return Input.RESPONSE
     
     if "q" in keys:

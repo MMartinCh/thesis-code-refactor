@@ -12,7 +12,7 @@ if __name__ == "__main__":
     config = load_config(project_path("config"))
 
     win = init_window(window_config= config["window"], fullscr= settings["fullscr"])
-    log_manager = LogManager(project_path("logs"), participant_id= settings["participant_id"], run_number= settings["run_number"])
+    log_manager = LogManager(project_path("logs"), run_settings= settings, run_number= settings["run_number"])
     stimulus_manager = StimulusManager(project_path("stimuli"), win)
     trigger_manager = TriggerManager(config["trigger"], settings["testing"])
     trial_runner = Trial(log_manager, stimulus_manager, trigger_manager, config["trial"], win)

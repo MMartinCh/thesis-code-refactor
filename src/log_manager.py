@@ -3,13 +3,13 @@ from .data.trial_data import TrialData
 import csv
 
 class LogManager:
-    def __init__(self, path: Path, participant_id: str = "TEST", run_number: int = 1):
+    def __init__(self, path: Path, run_settings: str, run_number: int = 1):
         self.trial_logs = []
         self.output_dir = path
         self.output_dir.mkdir(parents=True, exist_ok=True)
-        self.participant_id = participant_id
-        self.run_number = run_number
-        self.out_path = self.output_dir / f"{participant_id}{str(run_number)}.csv"
+        self.participant_id = run_settings["participant_id"] if run_settings["participant_id"] else "TEST"
+        self.run_number = run_settings["run_number"]
+        self.out_path = self.output_dir / f"{self.participant_id}{str(run_number)}.csv"
 
     def append_trial(self, trial_data: TrialData):
         trial_data_dict = trial_data.to_dict()
@@ -28,22 +28,13 @@ class LogManager:
 
                 if not alt_path.exists():
                     filepath = alt_path
-                    print(f"Log already exists. Saving as {alt_name}")
+                    print(f"Log {self.participant_id}{self.run_number} already exists. Saving as {alt_name}")
                     return filepath
                 
                 suffix += 1
 
     def log_to_csv(self):
-        HEADERS = [
-            "trial_number",
-            "condition",
-            "target",
-            "target_accuracy",
-            "s1_onset",
-            "s2_onset",
-            "s1_category",
-            "s2_category",
-        ]
+        HEADERS = list(TrialData.__dataclass_fields__.keys())
 
         filepath = self.check_filepath(self.out_path)
 

@@ -2,19 +2,20 @@ from .enums.conditions import Condition
 from .trial_runner import Trial
 from .log_manager import LogManager
 from .trigger_manager import TriggerManager
-from .utils.presenter import *
-from psychopy import core
+from .utils.presenter import show_text
+from .utils.safe_quit import safe_quit
+from psychopy import core, visual
 import random
 
 class ExperimentController():
-    def __init__(self, trial: Trial, log_manager: LogManager, trigger_manager: TriggerManager, block_config: dict, win: visual.Window):
-        self.trial = trial
+    def __init__(self, trial_runner: Trial, log_manager: LogManager, trigger_manager: TriggerManager, block_config: dict, win: visual.Window):
+        self.trial_runner = trial_runner
         self.lm = log_manager
         self.tm = trigger_manager
         self.win = win
         
-        self.blocks_per_run = block_config["blocks_per_run"]
-        self.trials_per_block = block_config["trials_per_block"]
+        self.blocks_per_run = 1 #block_config["blocks_per_run"]
+        self.trials_per_block = 5#block_config["trials_per_block"]
         self.trials_per_run = self.blocks_per_run * self.trials_per_block
         self.break_duration = block_config["break_duration"]
 
@@ -34,12 +35,14 @@ class ExperimentController():
         self.start_experiment()
 
         for block in range(self.blocks_per_run):
+            self.trial_runner.block += 1
+
             for _ in range(self.trials_per_block):
                 condition = condition_order.pop()
                 target = target_order.pop()
 
-                self.trial.run_trial(condition, target)
-                self.trial.inter_trial_interval()
+                self.trial_runner.run_trial(condition, target)
+                self.trial_runner.inter_trial_interval()
 
             if not block + 1 == self.blocks_per_run:
                 self.block_break()
@@ -62,9 +65,9 @@ class ExperimentController():
         target_order = []
 
         n_target = int(self.trials_per_run * self.target_percentage)
-        target_order.extend([True] * n_target)
+        target_order.extend([Condition.TARGET] * n_target)
 
-        while len(target_order) < 60:
+        while len(target_order) < self.trials_per_run:
             target_order.append(False)
 
         random.shuffle(target_order)
@@ -83,8 +86,8 @@ class ExperimentController():
         core.wait(1)
 
     def end_experiment(self):
-        self.lm.log_to_csv()
         show_text("END OF THIS RUN", self.win)
         core.wait(3)
-        core.quit()
+        safe_quit(self.lm, self.win)
+        
         

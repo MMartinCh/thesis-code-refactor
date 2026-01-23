@@ -5,8 +5,9 @@ from .trigger_manager import TriggerManager
 from .data.trial_data import TrialData
 from .enums.conditions import Condition
 from .enums.trial_states import TrialState as State 
-from .utils.presenter import show_fixation, show_stim
 from .utils.input_handler import handle_input, Input
+from .utils.presenter import show_fixation, show_stim
+from .utils.safe_quit import safe_quit 
 import random
 
 class Trial:
@@ -15,6 +16,7 @@ class Trial:
         self.sm = stimulis_manager
         self.tm = trigger_manager
 
+        self.block = 0
         self.stim_duration = trial_config["stim_duration"]
         self.pre_stim_frange = trial_config["pre_stim_frange"]
         self.isi_irange = trial_config["isi_irange"]
@@ -75,6 +77,9 @@ class Trial:
         print(f"Target is {target} | Response Time is {response if response is not None else 'None'} : Target detection {'ACCURATE' if target_accuracy else 'NOT ACCURATE'}")
 
         self.lm.append_trial(TrialData(
+            participant_id= self.lm.participant_id,
+            run_number= self.lm.run_number,
+            block_number= self.block,
             trial_number= self.trial_number,
             condition= condition.value if not target else Condition.TARGET.value,
             target= target,
@@ -118,8 +123,7 @@ class Trial:
                     return response
                 
             case Input.QUIT:
-                        self.lm.log_to_csv()
-                        raise Exception("Experiment manually quit")
+                        safe_quit(self.lm, self.win)
             
             case _:
                 return response

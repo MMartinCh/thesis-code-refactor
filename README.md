@@ -1,15 +1,22 @@
-# Experiment script: Predictive coding effects of context cues on face recognition 
+# Modular fMRI Experimental Framework: Predictive Coding
 
-Script for an fMRI experiment on visual cue-induced effects on face processing, following predictive coding theory.
-Manages configuration, stimulus randomization, timing and display, response detection and result loggin according to the experimental paradigm. The codebase follows a
-modular, object-oriented design to support clarity and reusability.
+A high-precision Python framework designed for event-related fMRI studies to investigate predictive processing in the visual cortex. This system manages real-time stimulus delivery and participant inputs, hardware synchronization, and automated data logging within a modular, object-oriented architecture. 
 
-Developed as part of my Master's thesis in cognitive psychology and cognitive neuroscience. This repo serves for version control and reproducibility. 
+## Technical Details
+  * Object-Oriented Design: Developed with a decoupled architecture to separate experimental logic from hardware I/O, ensuring high maintainability and code reusability.
+  * Real-Time Hardware Sync: Integrated trigger_manager for precise synchronization with fMRI scanner pulses.
+  * Dynamic Configuration: Experimental parameters (timing, trial counts, condition shuffling etc.) are abstracted into an external JSON layer for easy configuration.
+  * Automated Data Ingestion: Includes a regex-based stimulus management system that automatically categorizes assets based on standardized naming conventions.
+
+## System Architecture
+  * [ExperimentController](https://github.com/MMartinCh/thesis-code-refactor/blob/main/src/experiment_controller.py): Manages the global state machine and experimental flow.
+  * [TrialRunner](https://github.com/MMartinCh/cue-face-experiment/blob/main/src/trial_runner.py): Handles the logic of individual trials and stimulus presentation.
+  * [TriggerManager](https://github.com/MMartinCh/cue-face-experiment/blob/main/src/trigger_manager.py): Interfaces with external hardware for scanner synchronization.
+  * [StimulusManager](https://github.com/MMartinCh/cue-face-experiment/blob/main/src/stimulus_manager.py): Automates asset detection and conditional mapping.
+  * [LogManager](https://github.com/MMartinCh/cue-face-experiment/blob/main/src/log_manager.py): Generates structured, analysis-ready log files in real-time.
 
 ## Usage
-To run the experiment with default settings, pull the repo and run the program with [run_experiment.py](https://github.com/MMartinCh/thesis-code-refactor/blob/main/run_experiment.py).
-
-With some adjustment other experimental paradigms in an fMRI setting may be run. Logic for [trigger timing](https://github.com/MMartinCh/thesis-code-refactor/blob/main/src/trigger_manager.py), [stimulus management](https://github.com/MMartinCh/thesis-code-refactor/blob/main/src/stimulus_manager.py), [running trials](https://github.com/MMartinCh/thesis-code-refactor/blob/main/src/trial_runner.py), [experiment orchestration and trial shuffling](https://github.com/MMartinCh/thesis-code-refactor/blob/main/src/experiment_controller.py) and [logs](https://github.com/MMartinCh/thesis-code-refactor/blob/main/src/log_manager.py) is implemented in customizable modules. Experiment parameters can be adjusted in [config](https://github.com/MMartinCh/thesis-code-refactor/blob/main/config/config.json).
+To run the experiment with default settings, pull the repo and run the program with: python [run_experiment.py](https://github.com/MMartinCh/thesis-code-refactor/blob/main/run_experiment.py).
 
 Stimulus files must follow a fixed naming scheme so they can be automatically detected and categorized by the script. Filenames encode stimulus type and condition using predefined prefixes (for details see [src/stimulus_manager.py](https://github.com/MMartinCh/thesis-code-refactor/blob/main/src/stimulus_manager.py).
 For requirements see [requirements.txt](https://github.com/MMartinCh/thesis-code-refactor/blob/main/requirements.txt). 

@@ -3,17 +3,17 @@
 Python framework designed for event-related fMRI study to investigate predictive processing in the visual cortex. Manages real-time stimulus delivery and participant inputs, hardware synchronization and automated data logging within a modular, object-oriented architecture. 
 
 ## Technical Details
-  * Object-Oriented Design: Developed with a decoupled architecture to separate experimental logic from hardware I/O, ensuring high maintainability and code reusability.
-  * Real-Time Hardware Sync: Integrated trigger_manager for precise synchronization with fMRI scanner pulses.
-  * Dynamic Configuration: Experimental parameters (timing, trial counts, condition shuffling etc.) are abstracted into an external JSON layer for easy configuration.
-  * Automated Data Ingestion: Includes a regex-based stimulus management system that automatically categorizes assets based on standardized naming conventions.
+ - **Object-Oriented Design**: Developed with a decoupled architecture to separate experimental logic from hardware I/O, ensuring high maintainability and code reusability.
+ - **Real-Time Hardware Sync**: Integrated trigger_manager for precise synchronization with fMRI scanner pulses.
+ - **Dynamic Configuration**: Experimental parameters (timing, trial counts, condition shuffling etc.) are abstracted into an external JSON layer for easy configuration.
+ - **Automated Data Ingestion**: Includes a regex-based stimulus management system that automatically categorizes assets based on standardized naming conventions.
 
 ## System Architecture
-  * [ExperimentController](https://github.com/MMartinCh/thesis-code-refactor/blob/main/src/experiment_controller.py): Manages the global state machine and experimental flow.
-  * [TrialRunner](https://github.com/MMartinCh/cue-face-experiment/blob/main/src/trial_runner.py): Handles the logic of individual trials and stimulus presentation.
-  * [TriggerManager](https://github.com/MMartinCh/cue-face-experiment/blob/main/src/trigger_manager.py): Interfaces with external hardware for scanner synchronization.
-  * [StimulusManager](https://github.com/MMartinCh/cue-face-experiment/blob/main/src/stimulus_manager.py): Automates asset detection and conditional mapping.
-  * [LogManager](https://github.com/MMartinCh/cue-face-experiment/blob/main/src/log_manager.py): Generates structured, analysis-ready log files in real-time.
+ - [ExperimentController](https://github.com/MMartinCh/thesis-code-refactor/blob/main/src/experiment_controller.py): Manages the global state machine and experimental flow.
+ - [TrialRunner](https://github.com/MMartinCh/cue-face-experiment/blob/main/src/trial_runner.py): Handles the logic of individual trials and stimulus presentation.
+ - [TriggerManager](https://github.com/MMartinCh/cue-face-experiment/blob/main/src/trigger_manager.py): Interfaces with external hardware for scanner synchronization.
+ - [StimulusManager](https://github.com/MMartinCh/cue-face-experiment/blob/main/src/stimulus_manager.py): Automates asset detection and conditional mapping.
+ - [LogManager](https://github.com/MMartinCh/cue-face-experiment/blob/main/src/log_manager.py): Generates structured, analysis-ready log files in real-time.
 
 ## Usage
 Experiment is accessed through [run_experiment.py](https://github.com/MMartinCh/thesis-code-refactor/blob/main/run_experiment.py).
